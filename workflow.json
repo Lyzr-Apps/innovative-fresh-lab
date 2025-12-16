@@ -1,0 +1,269 @@
+{
+  "workflow_name": "Lyzr Credit Calculator",
+  "workflow_description": "Complete agentic application workflow for calculating Lyzr platform credits based on architecture specifications and usage patterns",
+  "workflow_created": "2025-12-16",
+  "workflow_status": "Active",
+  "trigger": "Calculate Credits button on Calculator Screen",
+
+  "workflow_structure": {
+    "nodes": [
+      {
+        "id": "input",
+        "type": "input",
+        "label": "Problem Statement & Usage Parameters",
+        "position": {"x": 100, "y": 50}
+      },
+      {
+        "id": "manager",
+        "type": "manager",
+        "label": "Credit Calculator Manager",
+        "position": {"x": 100, "y": 150}
+      },
+      {
+        "id": "architect",
+        "type": "sub-agent",
+        "label": "Architecture Designer Agent",
+        "position": {"x": 10, "y": 280}
+      },
+      {
+        "id": "estimator",
+        "type": "sub-agent",
+        "label": "Cost Estimator Agent",
+        "position": {"x": 190, "y": 280}
+      },
+      {
+        "id": "aggregation",
+        "type": "decision",
+        "label": "Aggregate Results",
+        "position": {"x": 100, "y": 400}
+      },
+      {
+        "id": "output",
+        "type": "output",
+        "label": "Unified Architecture + Cost Breakdown",
+        "position": {"x": 100, "y": 500}
+      }
+    ],
+    "edges": [
+      {"from": "input", "to": "manager", "label": "User Input"},
+      {"from": "manager", "to": "architect", "label": "Route Problem Statement"},
+      {"from": "manager", "to": "estimator", "label": "Route Architecture Specs"},
+      {"from": "architect", "to": "aggregation", "label": "Architecture Design"},
+      {"from": "estimator", "to": "aggregation", "label": "Cost Breakdown"},
+      {"from": "aggregation", "to": "output", "label": "Final Response"}
+    ]
+  },
+
+  "agents": [
+    {
+      "agent_id": "694145f74659bbff8571531b",
+      "agent_type": "Manager",
+      "agent_name": "Credit Calculator Manager",
+      "description": "Coordinates architecture generation and cost calculation workflow, aggregates the architecture design with itemized cost breakdown into a unified response",
+      "agent_role": "Workflow Orchestration & Coordination Manager",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 1,
+      "tool_configs": [],
+      "managed_agents": [
+        {
+          "id": "694145e04659bbff85715306",
+          "name": "Architecture Designer Agent",
+          "usage_description": "Analyzes problem statements to generate optimal agent architecture specifications"
+        },
+        {
+          "id": "694145ed4659bbff8571530e",
+          "name": "Cost Estimator Agent",
+          "usage_description": "Applies Lyzr pricing matrix to calculate detailed itemized cost breakdowns"
+        }
+      ],
+      "trigger": "Calculate Credits button on Calculator Screen",
+      "key_responsibilities": [
+        "Receive problem statement and usage parameters",
+        "Route to Architecture Designer Agent",
+        "Route architecture specs to Cost Estimator Agent",
+        "Aggregate outputs into unified response",
+        "Present final deliverable to user"
+      ]
+    },
+    {
+      "agent_id": "694145e04659bbff85715306",
+      "agent_type": "Sub-Agent",
+      "agent_name": "Architecture Designer Agent",
+      "description": "Analyzes problem statements to generate optimal agent architecture including agent count, types (single/manager-subagent/independent), knowledge base requirements, tool needs, estimated sessions, and projected token usage per agent",
+      "agent_role": "AI Architecture Specialist",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.4,
+      "top_p": 1,
+      "tool_configs": [],
+      "trigger": "Auto (via Manager)",
+      "key_responsibilities": [
+        "Analyze problem statements and use case descriptions",
+        "Determine optimal number of agents",
+        "Specify agent types (Single/Manager-SubAgent/Independent)",
+        "Identify KB requirements and data sources",
+        "List required tool integrations",
+        "Estimate sessions and frequency",
+        "Project token usage per agent",
+        "Provide architecture rationale"
+      ],
+      "output_structure": {
+        "sections": [
+          "ARCHITECTURE RECOMMENDATION",
+          "KNOWLEDGE BASE REQUIREMENTS",
+          "TOOL INTEGRATIONS",
+          "SESSION ESTIMATES",
+          "TOKEN USAGE PROJECTION",
+          "RATIONALE"
+        ]
+      }
+    },
+    {
+      "agent_id": "694145ed4659bbff8571530e",
+      "agent_type": "Sub-Agent",
+      "agent_name": "Cost Estimator Agent",
+      "description": "Applies Lyzr pricing matrix to architecture specifications, calculates itemized costs for agents, sessions, KBs, tools, RAI, memory, and token consumption, produces detailed cost breakdown with totals",
+      "agent_role": "Pricing & Cost Analysis Specialist",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "top_p": 1,
+      "tool_configs": [],
+      "trigger": "Auto (via Manager)",
+      "key_responsibilities": [
+        "Receive architecture specifications",
+        "Extract parameters (agents, KBs, tools, sessions, tokens)",
+        "Apply Lyzr pricing matrix",
+        "Calculate itemized costs for all components",
+        "Provide detailed cost breakdown",
+        "Include monthly and annual projections",
+        "Highlight optimization opportunities"
+      ],
+      "pricing_matrix": {
+        "agent_licensing": {
+          "single_agent": "$50/month",
+          "manager_agent": "$75/month",
+          "sub_agent": "$60/month"
+        },
+        "session_costs": {
+          "standard_session": "$5 per session",
+          "extended_session": "$8 per session (>30 min)",
+          "concurrent_sessions": "+$3 per additional"
+        },
+        "knowledge_base_costs": {
+          "small_kb": "$20/month (<100 docs)",
+          "medium_kb": "$50/month (100-500 docs)",
+          "large_kb": "$100/month (>500 docs)",
+          "additional_storage": "$10 per GB/month (beyond 1GB)"
+        },
+        "tool_integration_costs": {
+          "basic_tool": "$15/month per integration",
+          "enterprise_tool": "$40/month per integration",
+          "custom_api": "$75/month per integration",
+          "authentication": "+$5/month per tool"
+        },
+        "rai_features": {
+          "standard_reasoning": "$30/month",
+          "advanced_reasoning": "$60/month",
+          "custom_logic_rules": "$25/month per 10 rules"
+        },
+        "memory_management": {
+          "standard_memory": "Included",
+          "extended_memory": "$25/month (30-day retention)",
+          "long_term_memory": "$50/month (90-day retention)",
+          "vector_database": "$0.01 per 1000 vectors/month"
+        },
+        "token_consumption": {
+          "input_tokens": "$0.003 per 1K tokens",
+          "output_tokens": "$0.006 per 1K tokens"
+        }
+      },
+      "output_structure": {
+        "sections": [
+          "COST BREAKDOWN ANALYSIS",
+          "AGENT LICENSING COSTS",
+          "SESSION USAGE COSTS",
+          "KNOWLEDGE BASE COSTS",
+          "TOOL INTEGRATION COSTS",
+          "REASONING & INTELLIGENCE (RAI) COSTS",
+          "MEMORY & CONTEXT COSTS",
+          "TOKEN CONSUMPTION COSTS",
+          "FINANCIAL SUMMARY",
+          "COST OPTIMIZATION RECOMMENDATIONS"
+        ]
+      }
+    }
+  ],
+
+  "workflow_execution_flow": [
+    {
+      "step": 1,
+      "name": "Input Reception",
+      "actor": "Manager Agent",
+      "description": "Receives problem statement and usage parameters from user",
+      "output": "Processed input ready for delegation"
+    },
+    {
+      "step": 2,
+      "name": "Architecture Generation",
+      "actor": "Architecture Designer Agent",
+      "description": "Analyzes problem and generates optimal architecture specifications",
+      "input": "Problem statement",
+      "output": "Architecture recommendation with agent count, types, KB needs, tools, sessions, tokens"
+    },
+    {
+      "step": 3,
+      "name": "Cost Calculation",
+      "actor": "Cost Estimator Agent",
+      "description": "Applies pricing matrix to architecture specifications",
+      "input": "Architecture specifications",
+      "output": "Itemized cost breakdown with monthly/annual projections"
+    },
+    {
+      "step": 4,
+      "name": "Response Aggregation",
+      "actor": "Manager Agent",
+      "description": "Combines architecture and cost information into unified response",
+      "input": "Architecture design + Cost breakdown",
+      "output": "Complete Credit Calculator Results"
+    },
+    {
+      "step": 5,
+      "name": "Final Delivery",
+      "actor": "Manager Agent",
+      "description": "Presents unified results to user with recommendations",
+      "output": "Final Calculator Results"
+    }
+  ],
+
+  "output_format": {
+    "title": "LYZR CREDIT CALCULATOR RESULTS",
+    "sections": [
+      "Problem Statement Summary",
+      "RECOMMENDED ARCHITECTURE",
+      "DETAILED COST BREAKDOWN",
+      "EXECUTIVE SUMMARY",
+      "KEY RECOMMENDATIONS",
+      "NEXT STEPS"
+    ]
+  },
+
+  "integration_notes": {
+    "ui_trigger": "Calculate Credits button on Calculator Screen",
+    "input_parameters": [
+      "Problem statement describing the use case",
+      "Estimated monthly sessions",
+      "Concurrent user count",
+      "Any specific constraints or requirements"
+    ],
+    "output_deliverables": [
+      "Architecture design with agent specifications",
+      "Detailed itemized cost breakdown",
+      "Monthly and annual cost projections",
+      "Optimization recommendations",
+      "Risk mitigation strategies"
+    ]
+  }
+}
